@@ -28,56 +28,39 @@ const Skills = () => {
     <section id="skills" className="fade-in py-20 bg-[#0a0a0f]">
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            
-            <h2 className="section-title text-4xl md:text-5xl font-bold">Habilidades & Tecnologías</h2>
-            
-          </div>
-          
+        <div className="section-header">
+          <h2 className="section-title">Habilidades & Tecnologías</h2>
+          <p className="section-subtitle">
+            Tecnologías y habilidades que utilizo en mis proyectos
+          </p>
         </div>
 
-        {/* Cards principales */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
-          gap: '2rem',
-          maxWidth: '1400px',
-          margin: '0 auto'
-        }}>
+        {/* Skills Grid */}
+        <div className="skills-grid">
           {categories.map((category) => {
             const skills = skillsData[category.key] || [];
             return (
-              <div
-                key={category.key}
-                className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-white/30 hover:-translate-y-3 transition-all duration-500 overflow-hidden"
-                style={{
-                  background: 'rgba(255,255,255,0.05)',
-                  backdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(255,255,255,0.1)'
-                }}
-              >
-                {/* Glow */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-10 rounded-3xl blur-3xl transition-all`}></div>
-
-                {/* Título de Categoría */}
-                <div className="flex items-center gap-4 mb-10">
-                  <div className={`h-3 w-16 bg-gradient-to-r ${category.color} rounded-full`}></div>
-                  <h3 className="text-3xl font-bold text-white tracking-wider">
-                    {category.title.toUpperCase()}
+              <div key={category.key} className="skill-category-card">
+                {/* Category Header */}
+                <div className="skill-category-header">
+                  <div 
+                    className={`skill-category-bar bg-gradient-to-r ${category.color}`}
+                  ></div>
+                  <h3 className="skill-category-title">
+                    {category.title}
                   </h3>
                 </div>
 
-                {/* Lista de tecnologías (ícono + nombre en línea) */}
-                <div className="space-y-5">
+                {/* Skills List */}
+                <div>
                   {skills.map((skill, index) => {
                     const IconComponent = getIconComponent(skill.icon);
                     return (
-                      <div key={index} className="flex items-center gap-4 group/skill">
-                        <div className={`text-4xl transition-transform duration-300 group-hover/skill:scale-110 text-transparent bg-gradient-to-br ${category.color} bg-clip-text`}>
+                      <div key={index} className="skill-item">
+                        <div className={`skill-icon text-transparent bg-gradient-to-br ${category.color} bg-clip-text`}>
                           <IconComponent />
                         </div>
-                        <p className="text-xl font-medium text-white">{skill.name}</p>
+                        <p className="skill-name">{skill.name}</p>
                       </div>
                     );
                   })}
