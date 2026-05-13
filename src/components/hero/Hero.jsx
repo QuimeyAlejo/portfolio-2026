@@ -56,10 +56,10 @@ const Hero = () => {
             <span className="stat-number">3+</span>
             <span className="stat-label">Projects</span>
           </div>
-          <div className="stat-card">
+        {/*    <div className="stat-card">
             <span className="stat-number">2+</span>
             <span className="stat-label">Years</span>
-          </div>
+          </div>  */}
           <div className="stat-card">
             <span className="stat-number">10+</span>
             <span className="stat-label">Technologies</span>

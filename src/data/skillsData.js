@@ -28,17 +28,17 @@ export const skillsData = {
   ],
   tools: [
     { name: 'Postman', icon: 'SiPostman' },
-    { name: 'Thunder Client', icon: 'SiThunderbird' },
+    { name: 'Thunder Client', icon: 'SiPostman' },
     { name: 'Jira', icon: 'SiJira' },
     { name: 'GitHub', icon: 'SiGithub' },
-    { name: 'VS Code', icon: 'SiVisualstudiocode' }
+    { name: 'VS Code', icon: 'SiCodepen' }          // ← Corregido
   ],
   methodologies: [
     { name: 'Scrum', icon: 'SiTrello' },
     { name: 'Kanban', icon: 'SiTrello' }
   ],
   lowCode: [
-    { name: 'GeneXus 18', icon: 'SiGnome' },
-    { name: 'Work With Plus', icon: 'SiGnome' }
+    { name: 'GeneXus 18', icon: 'SiDotnet' },
+    { name: 'Work With Plus', icon: 'SiDotnet' }
   ]
 };

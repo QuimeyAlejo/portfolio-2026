@@ -5,7 +5,7 @@ import { Sparkles } from 'lucide-react';
 
 const Skills = () => {
   const categories = useMemo(() => [
-    { key: 'frontend', title: 'Frontend',  },
+    { key: 'frontend', title: 'Frontend', color: 'from-blue-400 to-cyan-500' },
     { key: 'backend', title: 'Backend', color: 'from-green-400 to-emerald-500' },
     { key: 'databases', title: 'Databases', color: 'from-orange-400 to-red-500' },
     { key: 'devops', title: 'DevOps & Cloud', color: 'from-purple-400 to-pink-500' },
@@ -15,101 +15,76 @@ const Skills = () => {
   ], []);
 
   const getIconComponent = (iconName) => {
+    if (!iconName) return SiIcons.SiCodepen;
     const IconComponent = SiIcons[iconName];
-    return IconComponent || SiIcons.SiGithub;
+    if (!IconComponent) {
+      console.warn(`Ícono no encontrado: ${iconName}`);
+      return SiIcons.SiCodepen;
+    }
+    return IconComponent;
   };
 
   return (
-    <section id="skills" className="fade-in py-20">
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header mb-16">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="w-6 h-6 text-cyan-400" />
-            <h2 className="section-title">Skills & Technologies</h2>
-            <Sparkles className="w-6 h-6 text-cyan-400" />
+    <section id="skills" className="fade-in py-20 bg-[#0a0a0f]">
+      <div className="container mx-auto px-6">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            
+            <h2 className="section-title text-4xl md:text-5xl font-bold">Habilidades & Tecnologías</h2>
+            
           </div>
-          <p className="section-subtitle">
-            Modern tech stack with proven expertise across full-stack development
-          </p>
+          
         </div>
 
-        {/* Skills by Category */}
-        <div className="space-y-12">
-          {categories.map((category) => (
-            <div key={category.key} className="group">
-              {/* Category Header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`h-1 w-12 bg-gradient-to-r ${category.color}`}></div>
-                <h3 className="text-xl font-bold text-white tracking-wide">
-                  {category.title}
-                </h3>
-                <div className={`flex-1 h-px bg-gradient-to-r ${category.color} opacity-30`}></div>
-              </div>
+        {/* Cards principales */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
+          gap: '2rem',
+          maxWidth: '1400px',
+          margin: '0 auto'
+        }}>
+          {categories.map((category) => {
+            const skills = skillsData[category.key] || [];
+            return (
+              <div
+                key={category.key}
+                className="group relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-white/30 hover:-translate-y-3 transition-all duration-500 overflow-hidden"
+                style={{
+                  background: 'rgba(255,255,255,0.05)',
+                  backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(255,255,255,0.1)'
+                }}
+              >
+                {/* Glow */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-10 rounded-3xl blur-3xl transition-all`}></div>
 
-              {/* Skills Grid */}
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {skillsData[category.key]?.map((skill, index) => {
-                  const IconComponent = getIconComponent(skill.icon);
-                  return (
-                    <div
-                      key={index}
-                      className="group/card relative"
-                    >
-                      {/* Glow background */}
-                      <div className={`absolute inset-0 bg-gradient-to-r ${category.color} opacity-0 group-hover/card:opacity-20 rounded-xl blur-lg transition-all duration-300`}></div>
-                      
-                      {/* Card */}
-                      <div className="relative h-full px-4 py-5 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-white/30 transition-all duration-300 group-hover/card:bg-white/10 cursor-default overflow-hidden">
-                        {/* Hover shine effect */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/card:translate-x-full transition-transform duration-700"></div>
+                {/* Título de Categoría */}
+                <div className="flex items-center gap-4 mb-10">
+                  <div className={`h-3 w-16 bg-gradient-to-r ${category.color} rounded-full`}></div>
+                  <h3 className="text-3xl font-bold text-white tracking-wider">
+                    {category.title.toUpperCase()}
+                  </h3>
+                </div>
 
-                        {/* Content */}
-                        <div className="relative flex flex-col items-center justify-center gap-2">
-                          {/* Icon */}
-                          <div className={`text-3xl sm:text-4xl transition-all duration-300 group-hover/card:scale-110 text-transparent bg-gradient-to-br ${category.color} bg-clip-text`}>
-                            <IconComponent />
-                          </div>
-                          
-                          {/* Tech Name */}
-                          <p className="text-sm font-semibold text-white text-center leading-tight line-clamp-2">
-                            {skill.name}
-                          </p>
+                {/* Lista de tecnologías (ícono + nombre en línea) */}
+                <div className="space-y-5">
+                  {skills.map((skill, index) => {
+                    const IconComponent = getIconComponent(skill.icon);
+                    return (
+                      <div key={index} className="flex items-center gap-4 group/skill">
+                        <div className={`text-4xl transition-transform duration-300 group-hover/skill:scale-110 text-transparent bg-gradient-to-br ${category.color} bg-clip-text`}>
+                          <IconComponent />
                         </div>
-
-                        {/* Bottom accent */}
-                        <div className={`absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r ${category.color} scale-x-0 group-hover/card:scale-x-100 transition-transform duration-300 origin-left`}></div>
+                        <p className="text-xl font-medium text-white">{skill.name}</p>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Stats Footer */}
-        <div className="mt-16 pt-12 border-t border-white/10">
-          <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto">
-            <div className="text-center">
-              <div className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                7+
-              </div>
-              <p className="text-sm text-white/60 mt-2">Categories</p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">
-                40+
-              </div>
-              <p className="text-sm text-white/60 mt-2">Technologies</p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-                2+
-              </div>
-              <p className="text-sm text-white/60 mt-2">Years XP</p>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>
